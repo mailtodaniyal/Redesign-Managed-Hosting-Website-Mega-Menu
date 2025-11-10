@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corefinity - Platform Agnostic Cloud & Infrastructure Specialists</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1a8cff;
+            --dark-blue: #0d47a1;
+            --light-blue: #e3f2fd;
+            --orange: #ff6b35;
+            --dark-bg: #0a1929;
+            --gradient-1: linear-gradient(135deg, #1a8cff 0%, #0d47a1 100%);
+            --gradient-2: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            background: var(--gradient-2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #fff 50%, #e3f2fd 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(26, 140, 255, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-text h1 .highlight {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .hero-text .highlight-text {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .btn-primary {
+            background: var(--gradient-2);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-blue);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .cloud-providers {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            animation: fadeInUp 0.8s ease 0.6s;
+            animation-fill-mode: both;
+        }
+
+        .cloud-providers img {
+            height: 35px;
+            opacity: 0.7;
+            transition: var(--transition);
+            filter: grayscale(1);
+        }
+
+        .cloud-providers img:hover {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.1);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        .server-illustration {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .server-main {
+            position: absolute;
+            width: 200px;
+            height: 280px;
+            background: linear-gradient(145deg, #1a8cff, #0d47a1);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(26, 140, 255, 0.4);
+            z-index: 3;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .server-side {
+            position: absolute;
+            width: 120px;
+            height: 160px;
+            background: linear-gradient(145deg, #4da3ff, #1a8cff);
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(26, 140, 255, 0.3);
+            animation: floatSide 4s ease-in-out infinite;
+        }
+
+        .server-side:nth-child(1) {
+            top: 50px;
+            left: -50px;
+            z-index: 2;
+        }
+
+        .server-side:nth-child(2) {
+            top: 50px;
+            right: -50px;
+            z-index: 2;
+            animation-delay: -2s;
+        }
+
+        .server-side:nth-child(3) {
+            bottom: 20px;
+            left: 30px;
+            z-index: 1;
+            animation-delay: -1s;
+        }
+
+        .server-side:nth-child(4) {
+            bottom: 20px;
+            right: 30px;
+            z-index: 1;
+            animation-delay: -3s;
+        }
+
+        /* Platforms Section */
+        .platforms-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .platforms-grid {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .platform-logo {
+            height: 45px;
+            opacity: 0.6;
+            transition: var(--transition);
+            filter: grayscale(1);
+        }
+
+        .platform-logo:hover {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.15);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(26, 140, 255, 0.15);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 32px;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .feature-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+
+        .feature-link:hover {
+            gap: 12px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 100px 0;
+            background: var(--dark-bg);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(26, 140, 255, 0.5), transparent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(26, 140, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: var(--primary-blue);
+            border: 2px solid rgba(26, 140, 255, 0.3);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            display: grid;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .about-feature {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+            font-size: 24px;
+        }
+
+        .about-feature-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .about-feature-text p {
+            font-size: 15px;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 80px;
+            color: var(--light-blue);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(26, 140, 255, 0.15);
+        }
+
+        .testimonial-text {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Trusted Section */
+        .trusted-section {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+
+        .trusted-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .trusted-logo {
+            height: 40px;
+            opacity: 0.5;
+            transition: var(--transition);
+            filter: grayscale(1);
+        }
+
+        .trusted-logo:hover {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.1);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: var(--gradient-1);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-blue);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-blue);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(26, 140, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* New Mega Menu */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px 0;
+            display: none;
+            z-index: 999;
+        }
+
+        .mega-menu.active {
+            display: block;
+        }
+
+        .mega-menu-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .mega-menu-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .mega-menu-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--primary-blue);
+        }
+
+        .mega-menu-links {
+            list-style: none;
+        }
+
+        .mega-menu-links li {
+            margin-bottom: 12px;
+        }
+
+        .mega-menu-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mega-menu-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .mega-menu-links a i {
+            font-size: 12px;
+            transition: var(--transition);
+        }
+
+        .mega-menu-links a:hover i {
+            transform: translateX(3px);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 100px 0;
+            background: var(--gray-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-image {
+            height: 200px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-content h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .service-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Solutions Section */
+        .solutions-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .solutions-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            color: var(--text-dark);
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: 2px solid var(--light-blue);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .solution-text h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .solution-text p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .solution-features {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .solution-feature {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .solution-feature i {
+            color: var(--primary-blue);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes floatSide {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .cloud-providers {
+                justify-content: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mega-menu-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .solution-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-heading {
+                font-size: 32px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section h2 {
+                font-size: 32px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .mega-menu-content {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .solutions-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <a href="#" class="logo">
+                <img style="height: 35px;" src="logo.jpg" alt="">
+            <ul class="nav-links">
+                <li><a href="#solutions" class="nav-link">Solutions</a></li>
+                <li><a href="#managed">Managed</a></li>
+                <li><a href="#kubernetes">Kubernetes</a></li>
+                <li><a href="#agency">Agency</a></li>
+                <li><a href="#support">Support</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#" class="cta-btn">0800 002 9232</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <!-- Mega Menu -->
+        <div class="mega-menu" id="megaMenu">
+            <div class="container">
+                <div class="mega-menu-content">
+                    <div class="mega-menu-column">
+                        <h4>Ecommerce Platforms</h4>
+                        <ul class="mega-menu-links">
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Magento Hosting</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Shopware Hosting</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> WordPress Hosting</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> OroCommerce Hosting</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Custom Ecommerce</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-menu-column">
+                        <h4>Cloud Solutions</h4>
+                        <ul class="mega-menu-links">
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Google Cloud</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> AWS Solutions</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Azure Solutions</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Hybrid Cloud</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Multi-Cloud Strategy</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-menu-column">
+                        <h4>Managed Services</h4>
+                        <ul class="mega-menu-links">
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> 24/7 Monitoring</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Security Management</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Performance Optimization</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Backup & Recovery</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Disaster Recovery</a></li>
+                        </ul>
+                    </div>
+                    <div class="mega-menu-column">
+                        <h4>Resources</h4>
+                        <ul class="mega-menu-links">
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Case Studies</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Documentation</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Blog & Insights</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Webinars</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Support Center</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>We are <span class="highlight">platform agnostic</span> cloud and <span class="highlight">infrastructure specialists</span></h1>
+                    <p>Modernising hosting <span class="highlight-text">mission-critical</span> and/or <span class="highlight-text">ecommerce applications</span>.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn-primary">Get Started</a>
+                        <a href="#" class="btn-secondary">Talk to an Expert</a>
+                    </div>
+                    <div class="cloud-providers">
+                        <i class="fab fa-google fa-2x" style="color: #4285F4;"></i>
+                        <i class="fab fa-aws fa-2x" style="color: #FF9900;"></i>
+                        <i class="fab fa-microsoft fa-2x" style="color: #0089D6;"></i>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="server-illustration">
+                        <img style="height: 30pc; border-radius: 10%;" src="hero1.png" alt="">
+                        <!-- <div class="server-side"></div>
+                        <div class="server-side"></div>
+                        <div class="server-main"></div>
+                        <div class="server-side"></div>
+                        <div class="server-side"></div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="platforms-section">
+        <div class="container">
+            <p class="section-title">Supported Platforms</p>
+            <h2 class="section-heading">We Support All Major Platforms</h2>
+            <div class="platforms-grid">
+                <i class="fab fa-magento fa-3x" style="color: #EE672F;"></i>
+                <i class="fab fa-shopware fa-3x" style="color: #189EFF;"></i>
+                <i class="fab fa-wordpress fa-3x" style="color: #21759B;"></i>
+                <i class="fas fa-shopping-cart fa-3x" style="color: #FFCC33;"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <p class="section-title">Our Services</p>
+            <h2 class="section-heading">Comprehensive Hosting Solutions</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Ecommerce Hosting</h3>
+                        <p>Optimized hosting solutions for Magento, Shopware, WordPress and other ecommerce platforms with enterprise-grade performance.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Cloud Infrastructure</h3>
+                        <p>Scalable cloud solutions across Google Cloud, AWS, and Azure with expert architecture and management.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Managed Security</h3>
+                        <p>Comprehensive security solutions including DDoS protection, firewalls, and compliance management.</p>
+                        <a href="#" class="feature-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <p class="section-title">Ecommerce Hosting</p>
+            <h2 class="section-heading">Let Us Redefine Your Ecommerce Hosting</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Fastest Magento Hosting</h3>
+                    <p>Run faster, deliver a quick checkout as performance is integral to how Google now calculates and publishes organic rankings and SEO.</p>
+                    <a href="#" class="feature-link">
+                        Read more about this task <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-star"></i></div>
+                    <h3>Fully Featured</h3>
+                    <p>The Corefinity stack has been specially built offering you everything you need when hosting an ecommerce platform.</p>
+                    <a href="#" class="feature-link">
+                        Read more about this task <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Fully PCI Compliant</h3>
+                    <p>Our audit under the PADSS (also known as PA DSS) compliant environment ensures a fully compliant way for developers, integrators, and resellers of applications.</p>
+                    <a href="#" class="feature-link">
+                        Read more about this task <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Global Presence</h3>
+                    <p>Running major datacenters each on various clouds across United States, Asia, and Europe. Corefinity offers a global presence in main key regions allowing accelerated setup and scaling through our CDN.</p>
+                    <a href="#" class="feature-link">
+                        Read more about this task <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solutions-section">
+        <div class="container">
+            <p class="section-title">Our Solutions</p>
+            <h2 class="section-heading">Tailored Solutions For Your Platform</h2>
+            
+            <div class="solutions-tabs">
+                <button class="tab-btn active" data-tab="magento">Magento</button>
+                <button class="tab-btn" data-tab="shopware">Shopware</button>
+                <button class="tab-btn" data-tab="wordpress">WordPress</button>
+                <button class="tab-btn" data-tab="laravel">Laravel</button>
+            </div>
+            
+            <div class="tab-content active" id="magento">
+                <div class="solution-content">
+                    <div class="solution-text">
+                        <h3>Magento Hosting Solutions</h3>
+                        <p>Our Magento hosting is engineered for performance, security, and scalability. We provide optimized infrastructure specifically for Magento's requirements.</p>
+                        
+                        <div class="solution-features">
+                            <div class="solution-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Optimized for Magento 2 performance</span>
+                            </div>
+                            <div class="solution-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Enterprise-grade security and PCI compliance</span>
+                            </div>
+                            <div class="solution-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Auto-scaling for traffic spikes</span>
+                            </div>
+                            <div class="solution-feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>24/7 expert Magento support</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#" class="btn-primary">Explore Magento Solutions</a>
+                    </div>
+                    <div class="solution-visual">
+                        <div class="server-illustration">
+                            <img style="border-radius: 10%;" src="service.jpg" alt="">
+                            <!-- <div class="server-side"></div>
+                            <div class="server-side"></div>
+                            <div class="server-main"></div>
+                            <div class="server-side"></div>
+                            <div class="server-side"></div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <p class="section-title">Why Choose Us</p>
+            <h2 class="section-heading">We Deserve Your Attention</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-headset"></i></div>
+                    <div class="stat-number">24/7/365</div>
+                    <div class="stat-label">Always Online Support</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-number">99.99%</div>
+                    <div class="stat-label">Uptime Guarantee</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-number">7 Minutes</div>
+                    <div class="stat-label">Average Emergency Response Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number">Fastest</div>
+                    <div class="stat-label">Magento Hosting Worldwide</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="section-title">About Corefinity</p>
+                    <h2>Corefinity offers a unique and scalable future for managed hosting</h2>
+                    <p>Our solution has been strategically designed by architects who are well-versed in different programming languages and clouds. Our goal? The best possible performance from your environment.</p>
+                    <p>We have help through cloud a lot from the optimize to the operationalize. We believe innovation, focus on the customer, and pragmatism are a three-legged stool with effective organizations.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><i class="fas fa-code"></i></div>
+                            <div class="about-feature-text">
+                                <h4>Expert Development Team</h4>
+                                <p>Our developer and quality friendly setup lets you manage all elements of your infrastructure in a seamless way</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><i class="fas fa-lock"></i></div>
+                            <div class="about-feature-text">
+                                <h4>Enterprise Security</h4>
+                                <p>Bank-level security with automated backups and disaster recovery solutions</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div class="about-feature-text">
+                                <h4>Scalable Infrastructure</h4>
+                                <p>Scale up or down instantly based on your business needs without any downtime</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="server-illustration">
+                        <img style="height: 30pc; border-radius: 10%;" src="hero.webp" alt="">
+                        <!-- <div class="server-side"></div>
+                        <div class="server-side"></div>
+                        <div class="server-main"></div>
+                        <div class="server-side"></div>
+                        <div class="server-side"></div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container">
+            <p class="section-title">Client Testimonials</p>
+            <h2 class="section-heading">Success Stories</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The fact is, Corefinity helped us through a very difficult period which would have otherwise been disastrous for the company. We rely on this calendar quarter of this year has been superb for business, and we have hit record figures with Corefinity help.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">EM</div>
+                        <div class="author-info">
+                            <h4>Emir Tasa</h4>
+                            <p>Managing Director - Flor Paul</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Corefinity's hosting has been fantastic. After being with the company for two years, we've only had a couple of instances where we've had down time, and that's to do with any issues. Fantastic company to work with and I wouldn't hesitate to recommend your hosting.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LH</div>
+                        <div class="author-info">
+                            <h4>Letimotif</h4>
+                            <p>Managing Director</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">We now have around 8 managed servers with Corefinity and slowly moving away from hosts. I need the support they provide me and my confidence with them is high. Where possible we budget sufficient to or a project, I would turn around to Corefinity first.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RG</div>
+                        <div class="author-info">
+                            <h4>Raj Gorsia</h4>
+                            <p>Lead Developer - Very Devon Heartfood</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trusted-section">
+        <div class="container">
+            <p class="section-title">Trusted By Industry Leaders</p>
+            <h2 class="section-heading">Corefinity Is Trusted By</h2>
+            <div class="trusted-logos">
+                <i class="fas fa-building fa-2x"></i>
+                <i class="fas fa-ship fa-2x"></i>
+                <i class="fas fa-lightbulb fa-2x"></i>
+                <i class="fas fa-water fa-2x"></i>
+                <i class="fas fa-user-tie fa-2x"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Have a question about our services or want to discuss more in depth?</h2>
+                <p>Get in touch with our team of experts today</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn-white">Start Live Support</a>
+                    <a href="#" class="btn-outline">Email Us (Support)</a>
+                    <a href="#" class="btn-outline">0800 002 9232 (UK) or +1 888 230 5070 (US)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Corefinity</h3>
+                    <p>We are platform agnostic cloud and infrastructure specialists, modernising hosting mission-critical and ecommerce applications.</p>
+                    <div class="social-links">
+                        <a href="#">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Why Us?</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Solutions</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Magento Hosting</a></li>
+                        <li><a href="#">Shopware Hosting</a></li>
+                        <li><a href="#">WordPress Hosting</a></li>
+                        <li><a href="#">Custom Hosting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>United Kingdom</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">London</a></li>
+                        <li><a href="#">Corefinity Suite 1, High Street, Newquay</a></li>
+                        <li><a href="#">Cornwall TR7 1HY</a></li>
+                        <li><a href="#">0800 002 9232</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>United States</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Delaware</a></li>
+                        <li><a href="#">200 Bear St, Delaware</a></li>
+                        <li><a href="#">New Castle, DE 19901, USA</a></li>
+                        <li><a href="#">+1 888 230 5070</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Corefinity. All rights reserved.</p>
+                <p>Site crafted by <a href="#" style="color: var(--primary-blue); text-decoration: none;">Corefinity</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '70px';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '20px';
+            navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        });
+
+        // Mega menu functionality
+        const navLink = document.querySelector('.nav-link');
+        const megaMenu = document.getElementById('megaMenu');
+
+        navLink.addEventListener('mouseenter', function() {
+            megaMenu.classList.add('active');
+        });
+
+        megaMenu.addEventListener('mouseleave', function() {
+            megaMenu.classList.remove('active');
+        });
+
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .stat-card, .testimonial-card, .service-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Stats animation
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            stat.style.opacity = '0';
+            stat.style.transform = 'scale(0.5)';
+        });
+
+        const statObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transition = 'all 0.6s ease';
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'scale(1)';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(stat => {
+            statObserver.observe(stat);
+        });
+    </script>
+</body>
+</html>
